@@ -2,13 +2,31 @@
 
 > Stable release: **2026.11.04.04** · Stable channel: **main** · Development channel: **dev**
 
-## 2026.11.04.04: First stable Plus release
+## 2026.11.04.04
 
 First stable Plus release. This release brings the reviewed development fixes,
 independent Plus branding, offline language support, and separate stable/development
 update channels to `main`. The changes below are cumulative from the previous
 plugin's distributed `2026.04.24` baseline, including defects found and repaired
 during Plus development.
+
+### Original repository issues resolved in Plus
+
+All five open upstream reports reviewed for this release are addressed below.
+These are fixes in Plus; the original repository's tickets remain under its own
+maintainer's control. The [issue remediation guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/wiki/Issue-Remediation)
+links each original report and records the implementation and synthetic evidence.
+
+| Original issue | Reported problem | Resolution included in this release |
+| --- | --- | --- |
+| #16 | Installing the old package could change filesystem-root permissions/ownership and break SSH authentication. | Root-owned deterministic archives exclude the filesystem-root entry and unrelated paths. Validation rejects unsafe paths, entry types, ownership, and modes; extraction tests preserve destination-root metadata. This prevents the packaging defect rather than changing permissions on an already affected host. |
+| #17 | The version was missing and the page emitted an invalid HTML tag. | Read the matching Plus runtime version file, validate the numeric version, and escape its presentation. Missing, empty, malformed, or HTML-looking values display a plain-text unknown fallback. |
+| #19 | End-point help described the start point. | Correct the canonical end-point help and all generated offline catalogs; verify the rendered help. |
+| #21 | Fresh installs unexpectedly sent informational mover/background notifications. | Default informational notifications off while retaining automatic pause/resume handling and saved user choices. Opted-in messages follow actual task transitions. |
+| #22 | Mover detection counted process-name matches and could identify unrelated processes. | Use the mover PID file with validated numeric PID and process arguments; support native and tuned mover identities and reject missing, malformed, stale, reused, overflowing, or unrelated identities. |
+
+The remaining sections include connected defects found while repairing those
+reports, the later code audit, and the subsequent Plus regressions and cleanup.
 
 ### Installation and migration
 
@@ -30,17 +48,26 @@ during Plus development.
 ### Scheduling and operation controls
 
 - Correct daily/weekly execution windows, overnight resume boundaries, and weekly
-  day handling. Custom increment windows survive idle observations and unrelated
-  monitor changes, and are cleared when their pause/resume schedule changes.
+  day handling. Resume boundaries are inclusive and pause boundaries exclusive,
+  including overnight and week crossings. Custom increment windows survive idle
+  observations and unrelated monitor changes, and are cleared when their pause/resume schedule changes.
 - Validate custom cron syntax, reject identical pause/resume times and injected
   commands, and preserve the last valid schedule after invalid input. Cron files
-  are replaced only after successful validation and writing.
+  are replaced only after successful validation and writing. Reject a zero-minute
+  monitoring interval instead of replacing valid jobs with an invalid schedule.
 - Verify native command success and observed state before announcing starts,
   pauses, resumes, cancellations, or restarts. Failed transitions retain appropriate
   ownership/retry state rather than reporting success.
 - Preserve native argument quoting and observe state after commands. Correct
   scheduled/manual/automatic trigger ownership and the CLI correction preference;
   an unclean-start observation no longer reclassifies a rebuild as a parity check.
+- Run native observation after the command, preserving every quoted argument and
+  the native exit status. Bare check callbacks no longer read a missing optional
+  argument, and padded parent-process names do not lose scheduled classification.
+- Require a started array and an observed active operation for a full-check start.
+  Map the native correction preference correctly; a missing preference defaults
+  to non-correcting. Failed cancellation retains ownership and does not announce
+  cancellation; successful cancellation retains the operation description.
 - Handle missing, malformed, stopped, and overflowing native state safely while
   refreshing descriptions after state reloads. Marker timestamps now record the
   actual creation time.
@@ -55,6 +82,9 @@ during Plus development.
 - Coordinate overlapping mover/backup pauses, preserve manual pauses, transfer
   ownership correctly, and resume only when the relevant background, thermal,
   restart, partial-check, and increment-window restrictions clear.
+- Explicit CLI pause relinquishes background resume ownership, including when the
+  operation was already paused. Failed background or heat pauses claim no pause;
+  failed resumes keep their markers so later monitoring can retry.
 - Default informational mover/backup notifications to off for fresh installs;
   automatic pause/resume remains separately controlled and saved choices survive
   updates. Opted-in transition messages are not repeatedly duplicated.
@@ -68,6 +98,10 @@ during Plus development.
   identity, enabled policy, and disk assignments. Detect removed/replaced disks,
   bound restart polling, preserve trigger information, and reject failed attempts
   without a false success notification.
+- Detect added or missing array assignments as well as removed/replaced disks,
+  excluding pool disks from the restart identity snapshot. Check the current
+  restart preference before acting. Each cancellation/start wait is limited to
+  six five-second observations rather than waiting indefinitely.
 
 ### Completion, notifications, progress, and history
 
@@ -81,12 +115,28 @@ during Plus development.
 - Prevent duplicate pause/resume/stop/restart observations from double-counting
   runtime or increments. Retain correction labels, native action tokens, historical
   temperature annotations, and supported progress delimiter/history formats.
+- Preserve the initial correcting/non-correcting policy after terminal native
+  metadata clears. Resolve stale terminal progress only against the matching
+  final native operation, and retain correct final time, elapsed time, runtime,
+  increment count, and merged errors.
+- Serialize duplicate analyzers and native finish delivery. Delayed snapshots
+  still match the intended operation; higher native error counts, aborted runs,
+  invalid receipts, failed history writes, and failed Plus delivery keep native
+  warning/fallback delivery available. The notification wrapper passes unrelated
+  commands, arguments, output, and exit status through.
 - Limit canceled-history cleanup to the matching operation; retain unrelated rows
   and handle missing/malformed history safely. Escape history output.
+- Render supported five-through-ten-field history rows without arithmetic errors
+  from nonnumeric durations, missing-subtype warnings, or malformed header cells.
+  Persisted history text cannot become HTML. Preserve corrupt progress for
+  diagnosis rather than crashing analysis or suppressing native fallback.
 - Partial progress with a missing running marker stays diagnostic-only and cannot
   produce full-check history, a full-check completion summary, or completion shutdown.
 - Correct conflict/unknown-trigger diagnostics and native Unraid version-boundary
   checks at 6.10.3 and 6.11.0.
+- Remove the extra dollar sign in trigger-conflict diagnostics and the undefined
+  variable in unknown-trigger warnings. Include exactly 6.10.3 and 6.11.0 in their
+  respective supported feature branches.
 
 ### Assistant, settings, and interface
 
@@ -95,6 +145,10 @@ during Plus development.
 - Validate sector/percentage ranges on the server before invoking native commands;
   bind immutable bounds and correction policy to the actual partial operation.
   Stale markers cannot cancel another run, and failed stop requests retain retry state.
+- Remove the ownership marker after a failed partial start, without claiming a
+  started operation. Display the running operation's saved range and correction
+  choice rather than later edited settings. Emit one valid language attribute in
+  the syslog popup, with no undefined language variable or duplicate attribute.
 - Keep Settings and Assistant labels/controls aligned in the native responsive
   grid, including conditional fields, expanded help, desktop/mobile layouts, and
   unrelated native Scheduler controls.
@@ -110,9 +164,20 @@ during Plus development.
   exports**, covering settings, help, dialogs, CLI text, history, and notifications.
   Arabic, Persian, and Hebrew support RTL presentation. Stored machine/protocol
   values remain language-independent.
+- Load translations after native early parsing so settings, full help, dialogs,
+  and notification/CLI templates translate reliably. Safely encode translated
+  JavaScript/HTML and retain positional formatting placeholders and native parser
+  fallback. Resolve Danish/Japanese/Korean aliases; empty or unknown locales reset
+  to English instead of retaining a previous language.
+- Keep action names and stored history descriptions in English even when their
+  presentation is translated. Translate testing-mode CLI descriptions without
+  translating command tokens. Invalidate only Plus translation caches during
+  installation/removal, preserving other plugins' cached translations.
 - Reject unsafe package paths/types/ownership/modes and filesystem-root metadata;
   use deterministic root-owned packages and preserve an existing archive if staged
   package validation fails.
+- Keep archive MD5/SHA256 values, manifest snapshots, and checksum sidecars in sync.
+  Check case-sensitive installed paths and source/package parity before publishing.
 - Enforce native hook ownership, preserve original command/history/notification
   backups, block missing/foreign integrations, and restore native hooks on removal.
 - Remove unfinished Docker/container controls, the unimplemented CLI history
@@ -124,6 +189,9 @@ during Plus development.
   synthetic/browser regressions, original-plugin comparisons, runtime-reference
   checks, and exact-index publication/privacy checks. GPLv2 and required original
   copyright/permission notices remain.
+- Keep local agent instructions, editor/assistant sessions, credentials, private
+  host data, downloaded tools, and generated reports out of publication. Review
+  exact staged bytes and package members rather than relying on ignore rules.
 
 ### Verification and remaining limits
 
