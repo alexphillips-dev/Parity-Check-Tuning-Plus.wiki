@@ -1,6 +1,10 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.03**
+> Development channel: **dev** · Version: **2026.11.03.04**
+
+## 2026.11.03.04
+
+- Restore a compact, normal-size bold plugin-name header above the short Plugins-page description.
 
 ## 2026.11.03.03
 

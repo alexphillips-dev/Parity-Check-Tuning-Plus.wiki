@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Development channel: **dev** · Version: **2026.11.03.03**
+> Development channel: **dev** · Version: **2026.11.03.04**
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 

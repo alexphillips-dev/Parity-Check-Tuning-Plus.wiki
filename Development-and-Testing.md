@@ -1,6 +1,6 @@
 # Development and testing
 
-> Development channel: **dev** · Version: **2026.11.03.03**
+> Development channel: **dev** · Version: **2026.11.03.04**
 
 Read repository `AGENTS.md` before editing. Inspect intended files, callers, state owners, and tests. Work/publish on `dev` unless another action is explicitly authorized.
 

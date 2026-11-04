@@ -1,6 +1,6 @@
 # Scheduling
 
-> Development channel: **dev** · Version: **2026.11.03.03**
+> Development channel: **dev** · Version: **2026.11.03.04**
 
 ## Two schedules with different jobs
 

@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Development channel: **dev** · Version: **2026.11.03.03**
+> Development channel: **dev** · Version: **2026.11.03.04**
 
 ## Declared platform
 
