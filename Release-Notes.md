@@ -1,6 +1,12 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.04**
+> Development channel: **dev** · Version: **2026.11.03.05**
+
+## 2026.11.03.05
+
+- Separate inline help from Markdown setting rows so Scheduler labels and controls remain paired in the native responsive grid.
+- Keep action buttons in the control column and close custom-schedule field wrappers.
+- Add 810 native-stylesheet layout cases across both settings routes, all locale codes, three widths, and daily/weekly/custom schedules, with conditional fields, expanded help, and a malformed-row negative control.
 
 ## 2026.11.03.04
 

@@ -1,6 +1,6 @@
 # Development and testing
 
-> Development channel: **dev** · Version: **2026.11.03.04**
+> Development channel: **dev** · Version: **2026.11.03.05**
 
 Read repository `AGENTS.md` before editing. Inspect intended files, callers, state owners, and tests. Work/publish on `dev` unless another action is explicitly authorized.
 
@@ -41,6 +41,8 @@ npm run test:ui
 ```
 
 The 225 cases combine 42 canonical locales and three aliases with Settings, Plugins, assistant, popup, and history routes. Settings/assistant also receive mobile overflow checks. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
+
+The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 810 layout cases cover both Scheduler and Plugins routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. Optional backup, temperature, critical-temperature, background, and experimental-container fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked.
 
 ## Translation authoring
 
