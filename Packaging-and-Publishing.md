@@ -31,6 +31,16 @@ The guard checks common token/private-key patterns, credential-bearing URLs, wor
 
 Deleting a tracked file removes it from the current tree. Earlier commits can still contain it. History rewriting and force-pushing require separate authorization; do not represent a normal deletion as historical erasure.
 
+## Issue forms and labels
+
+The reviewed repository-support files are `.github/labels.json` and the six explicitly named `.github/ISSUE_TEMPLATE/*.yml` files. The publication guard allows those exact paths and `requirements-dev.txt`; it does not generally allow GitHub workflows or arbitrary YAML/JSON files. Validate them with `python -B scripts/check_issue_forms.py` after installing development dependencies.
+
+GitHub loads issue forms and the chooser configuration from its default branch, currently `main`. Develop and validate changes on `dev`. Activating a change requires explicit authorization for a commit containing only the reviewed issue-form/label configuration on `main`; do not merge the plugin implementation as part of that operation. Compare the main commit's path list and unchanged README/LICENSE blobs against its remote parent before pushing.
+
+Label definitions are stored in `.github/labels.json`, but GitHub labels are separate repository metadata. Create/update those exact names, descriptions, and colors using GitHub settings or the authenticated CLI before activating forms; a form cannot apply a nonexistent label. Retain existing label names and do not delete labels merely because they are absent from a future catalog without reviewing their use. Form fields do not automatically assign component or priority labels.
+
+Check the rendered issue chooser, all five forms, and live label metadata after publication without submitting test issues. Repository-only support changes do not rebuild or change the installed plugin version.
+
 ## Artifacts
 
 The root manifest declares the version. The builder creates matching `.txz`, `.md5`, `.sha256`, and `.plg` snapshots in `archives/`, and updates root hashes.

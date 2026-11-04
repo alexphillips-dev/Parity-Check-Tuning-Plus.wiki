@@ -24,13 +24,22 @@ The builder validates a staged archive before final replacement. Checks include 
 
 ## Synthetic suite
 
+Install development-only issue-form dependencies first:
+
+```text
+python -m pip install -r requirements-dev.txt
+python -B scripts/check_issue_forms.py
+```
+
+The form checker validates five YAML forms, label references/metadata, unique fields, optional diagnostics, and chooser links. Negative controls reject duplicate YAML keys, a missing automatic label, and required diagnostic uploads. Publication tests reject arbitrary GitHub workflows/private files despite the narrowly allowed support files. GitHub's live chooser is checked separately after default-branch publication. PyYAML is not included in the installed plugin.
+
 Run on Linux/WSL:
 
 ```text
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The suite has 124 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, publication boundaries, runtime references, compatibility, and cleanup behavior. One completion test includes 48 legacy-input subcases; a comparison negative control detects a deliberately changed setting binding.
+The suite has 129 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, publication boundaries, runtime references, compatibility, and cleanup behavior. One completion test includes 48 legacy-input subcases; a comparison negative control detects a deliberately changed setting binding.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 
