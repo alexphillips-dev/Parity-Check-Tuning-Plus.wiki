@@ -19,7 +19,17 @@ Use `-u` when establishing upstream tracking. `--no-verify` is the maintainer's 
 3. Run appropriate synthetic/catalog/browser checks.
 4. Rebuild if installed files or the packaged README changed.
 5. Verify source parity, dev URLs, checksums, modes/ownership, syntax, and whitespace.
-6. Review staged content for credentials, host data, editor sessions, and fixture output.
+6. Stage only explicit reviewed paths. Run `python -B scripts/check_publish_files.py` against the exact Git index, then review the staged diff for credentials, host data, editor sessions, and fixture output.
+
+## Files that belong in Git
+
+Keep product source and defaults, language catalogs and their authoring inputs, licenses/notices, public documentation/wiki sources, build/validation scripts, dependency manifests/lockfiles, and synthetic test sources with their upstream fixtures. Keep published install archives and matching manifests/checksums: they are distribution inputs and support previously published version URLs.
+
+Agent instructions, editor/assistant state, credentials, private host data, runtime directories, diagnostics, downloaded tools, scan reports, caches, dependencies, and generated browser/test output stay local. Ignore rules cover those categories; `AGENTS.md` remains available locally and is not tracked. The publication guard also rejects unexpected paths and checks exact staged content, so an existing tracked file or force-add cannot silently bypass the ignore policy. Deliberate new public file categories require review of the allowlist.
+
+The guard checks common token/private-key patterns, credential-bearing URLs, workstation paths, and packaged contents. It reports filenames and categories without printing matched values. It complements secret scanners and manual review; it is not proof that arbitrary personal data is absent. Keep raw scan reports under ignored `build/`.
+
+Deleting a tracked file removes it from the current tree. Earlier commits can still contain it. History rewriting and force-pushing require separate authorization; do not represent a normal deletion as historical erasure.
 
 ## Artifacts
 

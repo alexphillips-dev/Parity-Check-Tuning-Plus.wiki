@@ -2,7 +2,7 @@
 
 > Development channel: **dev** · Version: **2026.11.03.07**
 
-Read repository `AGENTS.md` before editing. Inspect intended files, callers, state owners, and tests. Work/publish on `dev` unless another action is explicitly authorized.
+Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
 ## Offline catalog check
 
@@ -29,7 +29,7 @@ Run on Linux/WSL:
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The suite has 109 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, and all-language Testing-mode CLI help.
+The suite has 114 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, and publication boundaries.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 
@@ -53,6 +53,10 @@ python -B scripts/build_i18n.py --translate
 ```
 
 This maintainer operation contacts a translation service, uses resumable caches, protects literal markup/protocol components, rejects damaged output, and regenerates native exports. Review overrides and wording. Passing tests is not native-speaker review.
+
+## Publication validation
+
+After staging explicit reviewed paths, run `python -B scripts/check_publish_files.py`. It checks exact index bytes and packaged members rather than trusting ignore rules or later worktree edits. Regressions verify force-added local instructions, unexpected files, staged secrets, workstation paths, and archive bypass attempts. Use a secret scanner for broader detection and review findings locally; do not publish raw scan reports. See [packaging and publishing](Packaging-and-Publishing).
 
 ## Live acceptance
 
