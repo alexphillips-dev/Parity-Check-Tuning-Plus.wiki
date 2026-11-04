@@ -1,6 +1,6 @@
 # Scheduling
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 ## Two schedules with different jobs
 
@@ -16,7 +16,7 @@ Times use the server's configuration. Windows can span midnight. Editing a sched
 
 ## Weekly increments
 
-Select days as well as clock times. Cron uses Sunday as day `0`. Week-boundary timing remains part of live acceptance testing.
+Select days as well as clock times. Cron uses Sunday as day `0`. Active-window evaluation uses days and minutes within the week, including Sunday/Monday crossings. Resume is inclusive and pause is exclusive. Clock-controlled regressions cover the boundary; actual cron execution and DST remain host acceptance work.
 
 ## Custom increments
 
@@ -26,9 +26,9 @@ Use five fields:
 minute hour day-of-month month day-of-week
 ```
 
-For example, `15 0 * * *` represents a daily `00:15` event. Pause/resume entries must not be identical. The UI checks the five-field structure and blocks identical entries.
+For example, `15 0 * * *` represents a daily `00:15` event. Pause/resume entries must not be identical. The UI and backend validate field bounds, lists, ascending ranges, positive steps on stars/ranges, and three-letter month/day names. Command text, newlines, zero steps, out-of-range values, and identical normalized schedules are rejected. Monitor minute intervals must be whole numbers from 1 through 59.
 
-These checks do not prove arbitrary cron syntax or all scheduling boundaries. Complex schedules, DST/time-zone changes, and inherited active-window logic need focused host testing. Do not edit increment markers as a scheduling method.
+Supported syntax follows the standard five-field subset described in [crontab(5)](https://www.man7.org/linux/man-pages/man5/crontab.5.html). Extensions such as `L`, `#`, `?`, and macros are not supported. Custom windows follow scheduled pause/resume events through an increment marker; idle monitoring preserves that marker. Changing pause/resume jobs clears it, while changing only monitor cadence preserves it. Invalid configuration preserves the last valid cron file. Complex schedules and DST/time-zone changes still need focused host testing. Do not edit increment markers as a scheduling method.
 
 ## Other pause conditions
 

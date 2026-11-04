@@ -1,6 +1,6 @@
 # CLI reference
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -38,3 +38,7 @@ Testing mode exposes descriptions for additional maintenance actions. All 42 cat
 ## Missing command or version
 
 Inspect the CLI symlink and runtime entry point after installation. Do not point the link at another plugin. For `unknown` version, inspect the runtime version file and installation evidence using [troubleshooting](Troubleshooting).
+
+## Confirmed native transitions
+
+`check` maps native `write=NOCORRECT` to a non-correcting request and an empty native write option to a correcting request; missing preference defaults to non-correcting. Full and partial starts require a started array and observed active operation. Failed pause/resume/cancel requests do not announce success. Successful CLI cancellation retains the original operation description.

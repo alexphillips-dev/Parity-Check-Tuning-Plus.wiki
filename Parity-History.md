@@ -1,6 +1,6 @@
 # Parity history
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 Plus works with `/boot/config/parity-checks.log` and can add incremented-operation information. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
 
@@ -25,3 +25,7 @@ The renderer is integrated through a native hook with a Plus-owned backup. See [
 Preserve relevant shared history rows and Plus progress information before refreshing, reinstalling, or removing files. Include starts, pauses, resumes, completion/cancellation, reboots, disk-assignment changes, and language changes.
 
 Analysis reconciles state and can update shared history or interact with completion policy. The `analyze` CLI command is not a read-only viewer.
+
+## Input and accounting safeguards
+
+Supported five- through ten-field rows remain readable together. Very old four-field rows are ignored. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.

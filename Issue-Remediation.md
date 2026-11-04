@@ -1,6 +1,6 @@
 # Issue remediation in 2026.11.03.02
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 The work addressed all five reviewed upstream issue areas. This describes local Plus changes/evidence; it does not claim upstream issues were closed or a physical host tested.
 

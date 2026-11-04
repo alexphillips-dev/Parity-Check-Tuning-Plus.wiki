@@ -1,6 +1,6 @@
 # Development and testing
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 Read repository `AGENTS.md` before editing. Inspect intended files, callers, state owners, and tests. Work/publish on `dev` unless another action is explicitly authorized.
 
@@ -29,7 +29,7 @@ Run on Linux/WSL:
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The suite has 62 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, and all-language Testing-mode CLI help.
+The suite has 109 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, and all-language Testing-mode CLI help.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 
@@ -44,7 +44,7 @@ npm run test:ui
 
 The 225 cases combine 42 canonical locales and three aliases with Settings, Plugins, assistant, popup, and history routes. Settings/assistant also receive mobile overflow checks. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
 
-The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 810 layout cases cover both Scheduler and Plugins routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. Optional backup, temperature, critical-temperature, background, and experimental-container fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked.
+The additional `tests/settings-layout.cjs` matrix uses the official native stylesheet recorded in the fixture registry. Its 945 layout cases cover Scheduler, Plugins, and Assistant routes, all 45 locale codes, widths 1920/1280/390, and daily/weekly/custom schedules. Optional backup, temperature, critical-temperature, background, and experimental-container fields are exercised; disabled groups, expanded help, unrelated native controls, and a malformed-row negative control are checked.
 
 ## Translation authoring
 
@@ -57,3 +57,7 @@ This maintainer operation contacts a translation service, uses resumable caches,
 ## Live acceptance
 
 Do not label fixtures as physical install/reboot/mover/temperature validation. Record host, theme, language, integration versions, and operation category during live testing.
+
+## Comprehensive audit
+
+The [source audit report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/AUDIT-2026.11.03.md) maps findings to regressions. Added tests cover real fixture CLI execution, accepted and failed native commands, critical protection, inherited temperature limits, restart validation and bounded waits, operation identity, corrupted state, and duplicate progress. Browser checks reject invalid custom schedules, honor weekly days, recover Apply after valid edits, and preserve unrelated Scheduler controls.

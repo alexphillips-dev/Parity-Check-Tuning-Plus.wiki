@@ -1,6 +1,18 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
+
+## 2026.11.03.07
+
+- Verify native pause, resume, full-check, partial-check, cancellation, and restart outcomes before announcing success or transferring ownership.
+- Correct CLI correction-mode mapping, automatic-check classification, and scheduled/restarted trigger metadata.
+- Separate critical-temperature shutdown from completion shutdown; use native temperature inheritance and monitor idle, stopped, partial, and pool disks.
+- Validate restart state and disk identities, bound restart polling, and scope canceled-history cleanup to its operation.
+- Repair weekly/overnight increment windows and validate cron expressions before atomically replacing working schedules.
+- Bind partial checks to a kernel operation and immutable range; preserve retry state after failed transitions.
+- Prevent duplicate progress accounting, preserve correction labels, and keep native notifications available for corrupt progress.
+- Escape saved fields and history text, tolerate malformed history, and align Assistant settings in the native grid.
+- Retire the nonfunctional native-button scaffold and extend synthetic and browser regressions.
 
 ## 2026.11.03.06
 

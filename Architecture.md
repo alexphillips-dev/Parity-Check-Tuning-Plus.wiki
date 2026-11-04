@@ -1,6 +1,6 @@
 # Architecture
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 ## Runtime responsibilities
 
@@ -10,6 +10,7 @@
 | `parity.check.tuning.plus.helpers.php` | Configuration, observed Unraid state, descriptions, logging, utilities. |
 | `parity.check.tuning.plus.completion.php` | Completion lock, native protocol and operation/receipt ownership. |
 | `parity.check.tuning.plus.notify.php` | Narrow native notification guard with pass-through. |
+| `parity.check.tuning.plus.temperature.php` | Shared native-compatible temperature inheritance and critical classification. |
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
 | `parity.check.tuning.plus.assistant.php` | Partial-range validation and stored monitor bounds. |
 | `parity.check.tuning.plus.i18n.php` | Offline locale lookup, encoding, help, and version validation. |
@@ -44,3 +45,7 @@ State/protocol identity is not translated. Display descriptions can change langu
 ## Packaging
 
 The builder reads installed source, catalogs, and notices; applies deterministic metadata; validates the staged archive; and replaces the final artifact only after completion. Source parity and root/snapshot manifest checksums are checked separately.
+
+## Native command sequencing
+
+The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations per wait. The inherited button-refresh scaffold emits no script or form; native Unraid owns button updates.

@@ -1,6 +1,6 @@
 # Parity assistant
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 Find the assistant under **Tools > Parity Check Tuning Plus**. Use it to investigate a selected range after parity/read-check problems have been reported. It does not replace a complete parity check after the underlying problem is addressed.
 
@@ -29,7 +29,7 @@ Use valid numbers between 0 and 100, with end greater than start. The backend co
 
 Validation is repeated before creating a running marker or invoking `mdcmd`. Invalid, injected, out-of-range, or incorrectly ordered values do not start a check.
 
-The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, and `correct`. The monitor uses that stored end bound; later settings edits cannot silently move it.
+The running `parity.check.tuning.plus.partial` JSON stores `startSector`, `endSector`, `correct`, `kernelStart`, and `size`. The marker is bound to the observed kernel run, size, operation type, and correction policy. The monitor uses that stored end bound; later settings edits cannot silently move it.
 
 ## Timing and interpretation
 
@@ -40,3 +40,7 @@ A correcting check writes parity corrections. Choose deliberately and understand
 ## Popup
 
 Kernel messages are escaped literal text, with machine values kept LTR where appropriate. HTML-looking log text cannot execute as markup. A blocked popup should not crash the assistant.
+
+## Failure and update behavior
+
+A native command must succeed and become active before Plus announces a partial start. A failed stop keeps its marker for retry and emits no completion notice. Unknown, malformed, stale, and legacy markers without kernel identity are discarded without canceling an operation. An already-running partial check created by an older build can therefore continue as a normal native check after updating; cancel it deliberately through native controls if needed. Changing assistant fields does not change the running range or correction label. The UI retains the native grid on desktop/mobile and with translated help.

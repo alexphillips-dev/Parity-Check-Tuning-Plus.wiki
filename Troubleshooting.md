@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Development channel: **dev** · Version: **2026.11.03.06**
+> Development channel: **dev** · Version: **2026.11.03.07**
 
 ## Version shows unknown
 

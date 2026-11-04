@@ -1,6 +1,6 @@
 # Parity Check Tuning Plus
 
-> Development channel: **dev** · Version: **2026.11.03.06** · Maintainer: **alexphillips-dev**
+> Development channel: **dev** · Version: **2026.11.03.07** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
@@ -35,3 +35,5 @@ Parity Check Tuning Plus manages the execution of long-running Unraid array oper
 - [FAQ](FAQ)
 
 The development manifest follows `dev`. A development push does not promote `main`, publish a GitHub Release, create a Community Applications listing, or establish live Unraid qualification. The current candidate has local synthetic, browser, metadata, checksum, and reproducibility evidence; physical-host acceptance and native-speaker translation review remain separate.
+
+The current development build includes a [comprehensive source audit](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/AUDIT-2026.11.03.md), 109 synthetic tests, 225 browser page cases, and 945 native-grid layout cases. These establish local fixture/package behavior; physical Unraid acceptance remains separate.
