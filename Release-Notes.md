@@ -1,6 +1,17 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.04.01**
+> Development channel: **dev** · Version: **2026.11.04.02**
+
+## 2026.11.04.02
+
+- Fix Settings submission so Defaults can recover invalid schedules and a canceled reset cannot turn a later Apply into another reset. Actual browser submitter selects the command on every attempt.
+- Pin the original upstream repository/package and compare defaults, operation policies, native state, cron output, formatting, and notification arguments with current source.
+- Add an offline checker with 602 executable comparisons and a negative control that detects a changed setting binding.
+- Add 48 legacy-progress cases across four version branches, six operation/correction variants, and both delimiter representations; verify timing, native actions, history fields, and one delivered summary.
+
+See the [original-plugin compatibility review](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/UPSTREAM-COMPATIBILITY.md) for the pinned baseline, intentional differences, exact evidence, and remaining live-host acceptance.
+
+Local qualification passed: 124 Python tests including 48 legacy-input subcases, 225 browser page cases, 945 native-grid layouts, 42 catalogs, and source parity for 114 packaged files. The offline upstream checker passed all 602 comparisons on Windows and Linux.
 
 ## 2026.11.04.01
 

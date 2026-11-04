@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Development channel: **dev** · Version: **2026.11.04.01**
+> Development channel: **dev** · Version: **2026.11.04.02**
 
 ## Declared platform
 
@@ -36,3 +36,7 @@ All 42 catalogs are bundled and checked, with three aliases. Machine-authored wo
 ## Channels
 
 Completed development updates publish on `dev`. They do not automatically promote `main`, create a stable release, or add a Community Applications listing.
+
+## Original-plugin comparison
+
+The [original-plugin review](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/UPSTREAM-COMPATIBILITY.md) compares the pinned 2026.04.24 distribution with current source. It documents retained behavior, independent configuration/migration, intentional bug fixes, and synthetic comparison limits. Version-branch fixtures do not establish installation on every physical Unraid release.

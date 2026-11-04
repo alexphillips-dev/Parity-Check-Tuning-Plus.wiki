@@ -1,6 +1,6 @@
 # Development and testing
 
-> Development channel: **dev** · Version: **2026.11.04.01**
+> Development channel: **dev** · Version: **2026.11.04.02**
 
 Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
@@ -30,7 +30,7 @@ Run on Linux/WSL:
 python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
 ```
 
-The suite has 122 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, publication boundaries, runtime references, compatibility, and cleanup behavior.
+The suite has 124 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, all-language Testing-mode CLI help, publication boundaries, runtime references, compatibility, and cleanup behavior. One completion test includes 48 legacy-input subcases; a comparison negative control detects a deliberately changed setting binding.
 
 Completion tests execute the parity section of the verbatim, blob-verified `tests/fixtures/unraid/monitor`. A temporary notifier captures delivery without contacting external services. A barrier holds the real analyzer during delivery while a native snapshot attempts to emit: it must wait and then suppress its duplicate. Other cases preserve cancellation/errors, resolve stale terminal progress, retain native fallback on failure, preserve unrelated history, and check notifier install/update/removal and pass-through behavior.
 
@@ -78,3 +78,14 @@ Do not label fixtures as physical install/reboot/mover/temperature validation. R
 ## Comprehensive audit
 
 The [source audit report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/AUDIT-2026.11.03.md) maps findings to regressions. Added tests cover real fixture CLI execution, accepted and failed native commands, critical protection, inherited temperature limits, restart validation and bounded waits, operation identity, corrupted state, and duplicate progress. Browser checks reject invalid custom schedules, honor weekly days, recover Apply after valid edits, and preserve unrelated Scheduler controls.
+
+## Compare the original distribution
+
+The [compatibility review](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/UPSTREAM-COMPATIBILITY.md) pins the upstream commit and original package checksum. Clone the original into an ignored directory and run:
+
+```text
+git -C build/upstream-verification checkout 5580d8f2a93223c81d805fbe556b00385b3201a7
+python -B scripts/check_upstream_compatibility.py --upstream build/upstream-verification
+```
+
+The checker verifies source/archive parity and runs 602 comparisons without running either CLI entry point or native host actions. The permanent negative control detects a changed manual/scheduled binding. The completion suite additionally covers 48 original-progress/version/operation cases. Actual button-submit tests cover invalid Defaults recovery, blocked invalid Apply, and valid Apply after a canceled reset.

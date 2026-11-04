@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Development channel: **dev** · Version: **2026.11.04.01**
+> Development channel: **dev** · Version: **2026.11.04.02**
 
 ## Development install URL
 

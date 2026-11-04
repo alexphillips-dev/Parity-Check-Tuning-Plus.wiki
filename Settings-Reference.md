@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Development channel: **dev** · Version: **2026.11.04.01**
+> Development channel: **dev** · Version: **2026.11.04.02**
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 
@@ -57,3 +57,7 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 - Retired Docker/container keys can remain in saved configurations after a normal update, but current runtime code ignores them. Defaults intentionally replaces the saved file with the current defaults.
 
 Read [scheduling](Scheduling), [background tasks](Background-Tasks-and-Notifications), [temperature management](Temperature-Management), and [assistant](Parity-Assistant) before changing policies.
+
+## Apply and Defaults
+
+Apply validates enabled increment schedules before saving. Defaults restores the shipped configuration even when the edited schedule is invalid. Each submission derives its command from the button used; a canceled Defaults submission cannot leave a reset selected for a later Apply. Defaults deliberately replaces saved preferences, while ordinary updates preserve them.
