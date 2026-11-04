@@ -1,0 +1,55 @@
+# Development and testing
+
+> Development channel: **dev** · Version: **2026.11.03.02**
+
+Read repository `AGENTS.md` before editing. Inspect intended files, callers, state owners, and tests. Work/publish on `dev` unless another action is explicitly authorized.
+
+## Offline catalog check
+
+```text
+python -B scripts/build_i18n.py --check
+```
+
+Checks extraction, coverage, protected markup/links, positional printf placeholders, unsafe markup, and unchanged prose. Neither this check nor installed lookup contacts a translation service.
+
+## Package checks
+
+```text
+python -B scripts/build_package.py
+python -B scripts/check_branding.py
+```
+
+The builder validates a staged archive before final replacement. Checks include canonical dev URLs, source parity, checksums, modes/ownership, case-sensitive references, settings/help connections, and PHP/page syntax.
+
+## Synthetic suite
+
+Run on Linux/WSL:
+
+```text
+python3 -B -m unittest discover -s scripts -p 'test_*.py' -v
+```
+
+The suite has 40 tests covering installer/remover ownership, root metadata, failed-build preservation, mover identity, manual/overlap/temperature pause state, partial bounds, versions, defaults/status/history, locale switching, printf execution, escaping, parser-fixture integrity, and all-language Testing-mode CLI help.
+
+## Browser fixtures
+
+```text
+npm ci --ignore-scripts
+npx playwright install chromium
+python -B tests/render_fixtures.py
+npm run test:ui
+```
+
+The 225 cases combine 42 canonical locales and three aliases with Settings, Plugins, assistant, popup, and history routes. Settings/assistant also receive mobile overflow checks. Actual Unraid Markdown/translation parsers reproduce translation-before-evaluation order. An unrelated Scheduler Apply control is a negative control.
+
+## Translation authoring
+
+```text
+python -B scripts/build_i18n.py --translate
+```
+
+This maintainer operation contacts a translation service, uses resumable caches, protects literal markup/protocol components, rejects damaged output, and regenerates native exports. Review overrides and wording. Passing tests is not native-speaker review.
+
+## Live acceptance
+
+Do not label fixtures as physical install/reboot/mover/temperature validation. Record host, theme, language, integration versions, and operation category during live testing.

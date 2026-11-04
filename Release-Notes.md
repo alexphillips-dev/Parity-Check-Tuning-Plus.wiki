@@ -1,0 +1,23 @@
+# Release notes
+
+> Development channel: **dev** · Version: **2026.11.03.02**
+
+## 2026.11.03.02
+
+- Safe archive paths/types/permissions and deterministic ownership; failure-safe staged replacement.
+- Validated PID-based mover identity.
+- Informational background notifications off by default; saved preferences retained.
+- Pause ownership, overlap, manual-pause preservation, temperature/window/restart/partial restrictions.
+- Correct assistant setting selection, button references, range validation, endpoint help, and escaped popup output.
+- Server-side partial validation and stored end bounds.
+- Safe version fallback and stable history identity across languages.
+- Defaults/config reload and active/idle status repairs exposed by connected tests.
+- 42 offline catalogs, 368 messages each, and three native aliases.
+- Actual native parser fixtures, 40 synthetic tests, 225 browser cases.
+- Detailed README/wiki and explicit dev publishing policy.
+
+Live install/lifecycle/mover/temperature acceptance and native-speaker review are separate.
+
+## 2026.11.03.01 local baseline
+
+Established Plus runtime/configuration/CLI/UI/translation identities, replaced active project metadata, removed historical distributions/editor sessions from the active tree, and retained required notices/history. The current development candidate supersedes that local baseline.

@@ -1,0 +1,45 @@
+# Installation and migration
+
+> Development channel: **dev** · Version: **2026.11.03.02**
+
+## Development install URL
+
+```text
+https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
+```
+
+Use **Plugins > Install Plugin** in Unraid and paste the URL. The manifest declares a minimum Unraid version of `6.9.2` and downloads its matching archive from the same repository's `dev` branch.
+
+## Before installation
+
+- Finish or deliberately resolve active array work before changing ownership of tuning hooks.
+- Record the settings you intend to recreate.
+- Remove the previous parity tuning plugin and conflicting command/history integrations.
+- Review the [declared compatibility and acceptance limits](Compatibility-and-Limitations).
+
+Preflight blocks the previous plugin when its manifest or runtime directory exists. It also rejects native-hook symlinks owned by another integration. Investigate conflict messages rather than deleting arbitrary native files.
+
+## Independent settings
+
+Plus uses `/boot/config/plugins/parity.check.tuning.plus/`. Keys use `parityTuningPlus` and `parityProblemPlus` prefixes. No automatic configuration or in-progress-state migration is implemented.
+
+Recreate settings through the UI. Do not copy old restart, progress, temperature, or background markers. Copying a configuration using other key names does not convert it into a Plus configuration.
+
+## Installation sequence
+
+1. Preflight checks inspect conflicts before changing hooks.
+2. The installer checks the downloaded archive against its pinned SHA256.
+3. The package installs Plus files and native catalogs.
+4. Post-install preserves native backups, installs Plus symlinks, and creates the CLI link.
+5. Fresh defaults are copied only if the Plus configuration does not exist.
+6. The runtime version is written and `config` generates cron state.
+
+## Updating Plus
+
+An existing configuration is preserved. Only stale Plus `.dot` caches are invalidated. Native backups are not overwritten merely because Plus is updated.
+
+Use Unraid's normal plugin update mechanism for the installed channel, then verify version and settings. Installer success alone does not prove runtime state or persistence.
+
+## Removal
+
+Removal deletes Plus configuration/state. Save desired settings before uninstalling. See [installation hooks and removal](Installation-Hooks-and-Removal) for restoration rules and missing-backup behavior.
