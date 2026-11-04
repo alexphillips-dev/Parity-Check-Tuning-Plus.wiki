@@ -1,6 +1,6 @@
 # Development and testing
 
-> Development channel: **dev** · Version: **2026.11.04.03**
+> Stable release: **2026.11.04.04** · Stable channel: **main** · Development channel: **dev**
 
 Inspect intended files, callers, state owners, and tests before editing. Work/publish on `dev` unless another action is explicitly authorized. Local agent instructions and workspace configuration are not public repository inputs.
 
@@ -65,7 +65,7 @@ python -B scripts/check_runtime_references.py
 
 The checker tokenizes owned PHP code without executing Unraid operations, builds references from entry points and callbacks, and follows the resulting function graph. Native parser functions in `Legacy.php` are explicit external roots: `_`, `parse_lang_file`, `parse_help_file`, `parse_text`, `parse_file`, and `parse_plugin`. They are host compatibility entry points, not unused functions merely because a direct plugin call is absent.
 
-Named page JavaScript functions are checked for references after comments are excluded. This structural check complements source review, runtime fixtures, and browser interactions. It does not prove every dynamic host path or branch reachable, and it must not justify removing native hooks or protocol compatibility without inspecting their owners. See the [cleanup report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/CLEANUP-2026.11.04.md) for the reviewed removals and retained behavior.
+Named page JavaScript functions are checked for references after comments are excluded. This structural check complements source review, runtime fixtures, and browser interactions. It does not prove every dynamic host path or branch reachable, and it must not justify removing native hooks or protocol compatibility without inspecting their owners. See the [cleanup report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/CLEANUP-2026.11.04.md) for the reviewed removals and retained behavior.
 
 ## Translation authoring
 
@@ -81,17 +81,17 @@ After staging explicit reviewed paths, run `python -B scripts/check_publish_file
 
 ## Live acceptance
 
-The `2026.11.04.01` local candidate passed the complete 122-test Python suite, 225 browser page cases, and 945 native-grid layouts. Catalog, runtime-reference, source/package, syntax, documentation, and Windows/Linux reproducibility checks passed. Exact package checksum and retained-host limits are recorded in the [cleanup report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/CLEANUP-2026.11.04.md).
+The `2026.11.04.01` local candidate passed the complete 122-test Python suite, 225 browser page cases, and 945 native-grid layouts. Catalog, runtime-reference, source/package, syntax, documentation, and Windows/Linux reproducibility checks passed. Exact package checksum and retained-host limits are recorded in the [cleanup report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/CLEANUP-2026.11.04.md).
 
 Do not label fixtures as physical install/reboot/mover/temperature validation. Record host, theme, language, integration versions, and operation category during live testing.
 
 ## Comprehensive audit
 
-The [source audit report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/AUDIT-2026.11.03.md) maps findings to regressions. Added tests cover real fixture CLI execution, accepted and failed native commands, critical protection, inherited temperature limits, restart validation and bounded waits, operation identity, corrupted state, and duplicate progress. Browser checks reject invalid custom schedules, honor weekly days, recover Apply after valid edits, and preserve unrelated Scheduler controls.
+The [source audit report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/AUDIT-2026.11.03.md) maps findings to regressions. Added tests cover real fixture CLI execution, accepted and failed native commands, critical protection, inherited temperature limits, restart validation and bounded waits, operation identity, corrupted state, and duplicate progress. Browser checks reject invalid custom schedules, honor weekly days, recover Apply after valid edits, and preserve unrelated Scheduler controls.
 
 ## Compare the original distribution
 
-The [compatibility review](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/UPSTREAM-COMPATIBILITY.md) pins the upstream commit and original package checksum. Clone the original into an ignored directory and run:
+The [compatibility review](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/UPSTREAM-COMPATIBILITY.md) pins the upstream commit and original package checksum. Clone the original into an ignored directory and run:
 
 ```text
 git -C build/upstream-verification checkout 5580d8f2a93223c81d805fbe556b00385b3201a7
@@ -102,4 +102,4 @@ The checker verifies source/archive parity and runs 602 comparisons without runn
 
 ## Stable-channel preparation
 
-The [channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md) describes the shared branch entity, strict update/archive URL checks, non-writing preview, isolated main candidate, and explicit native channel switching. Runtime/configuration/hook identity does not vary by channel.
+The [channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/STABLE-CHANNEL.md) describes the shared branch entity, strict update/archive URL checks, non-writing preview, isolated main candidate, and explicit native channel switching. Runtime/configuration/hook identity does not vary by channel.

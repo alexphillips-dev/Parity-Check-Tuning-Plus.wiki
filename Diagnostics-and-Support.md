@@ -1,6 +1,6 @@
 # Diagnostics and support
 
-> Development channel: **dev** · Version: **2026.11.04.03**
+> Stable release: **2026.11.04.04** · Stable channel: **main** · Development channel: **dev**
 
 Use the [Plus issue tracker](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues). No support replies or host diagnostics are uploaded automatically by this development update.
 
@@ -22,7 +22,7 @@ Forms do not select priority or confirm a defect automatically. Logs/screenshots
 
 ## Labels and triage
 
-The reviewed [label catalog](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/.github/labels.json) defines 27 labels with descriptions and colors. All 10 original general-purpose label names are retained.
+The reviewed [label catalog](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/.github/labels.json) defines 27 labels with descriptions and colors. All 10 original general-purpose label names are retained.
 
 | Group | Labels and usage |
 | --- | --- |

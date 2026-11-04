@@ -1,6 +1,6 @@
 # Languages and accessibility
 
-> Development channel: **dev** · Version: **2026.11.04.03**
+> Stable release: **2026.11.04.04** · Stable channel: **main** · Development channel: **dev**
 
 
 ## Offline runtime

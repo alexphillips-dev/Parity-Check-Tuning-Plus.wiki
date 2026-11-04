@@ -1,22 +1,22 @@
 # Installation and migration
 
-> Development channel: **dev** · Version: **2026.11.04.03**
+> Stable release: **2026.11.04.04** · Stable channel: **main** · Development channel: **dev**
 
 ## Channel install URLs
 
-Stable (`main`, available after the first separately authorized promotion):
+Stable (`main`, recommended release channel):
 
 ```text
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/main/parity.check.tuning.plus.plg
 ```
 
-Development (`dev`, the currently published candidate):
+Development (`dev`, for development updates):
 
 ```text
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its explicit branch entity keeps both future update checks and the matching archive download on that channel. Preparing main locally does not publish it.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its explicit branch entity keeps both future update checks and the matching archive download on that channel. Stable release 2026.11.04.04 is published on main; future main promotions remain explicit maintainer actions.
 
 ## Before installation
 
@@ -52,7 +52,7 @@ Use Unraid's normal plugin update mechanism for the installed channel, then veri
 
 ## Switching Plus channels
 
-Finish active array work, save relevant settings, check the target channel/version, and explicitly install its manifest. Do not uninstall just to switch: removal deletes configuration/state. Equal/older versions may require the native Force Install option; review any downgrade and the controls supported by the installed Unraid version. The plugin identity, preferences, CLI, and native hook backups remain shared. Verify the installed version/update URL and preferences afterward. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md).
+Finish active array work, save relevant settings, check the target channel/version, and explicitly install its manifest. Do not uninstall just to switch: removal deletes configuration/state. Equal/older versions may require the native Force Install option; review any downgrade and the controls supported by the installed Unraid version. The plugin identity, preferences, CLI, and native hook backups remain shared. Verify the installed version/update URL and preferences afterward. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/STABLE-CHANNEL.md).
 
 ## Removal
 

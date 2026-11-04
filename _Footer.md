@@ -1,1 +1,1 @@
-Development **dev** · Version **2026.11.04.03** · [README](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/README.md) · [Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues) · [Home](Home)
+Stable **main** · Release **2026.11.04.04** · Development **dev** · [README](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/README.md) · [Issues](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues) · [Home](Home)
