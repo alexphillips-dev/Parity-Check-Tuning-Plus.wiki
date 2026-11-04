@@ -1,6 +1,6 @@
 # Installation hooks and removal
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Native integrations
 
@@ -11,6 +11,7 @@ Ownership is recorded through symlinks and separate backups, not inferred from a
 | `/usr/local/sbin/mdcmd` | Runtime `parity.check.tuning.plus.mdcmd` |
 | `/usr/local/emhttp/plugins/dynamix/scripts/parity_history` | Runtime `parity.check.tuning.plus.history.php` |
 | Legacy `/usr/local/emhttp/plugins/dynamix/include/ParityHistory.php` | Same renderer for the legacy hook |
+| `/usr/local/emhttp/webGui/scripts/notify` | `parity.check.tuning.plus.notify.php`, forwarding to the saved native notifier |
 
 The backup suffix `.parity.check.tuning.plus.orig` is appended to the native path. The original is saved once and preserved through Plus updates.
 

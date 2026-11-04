@@ -1,6 +1,6 @@
 # Diagnostics and support
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 Use the [Plus issue tracker](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/issues). No support replies or host diagnostics are uploaded automatically by this development update.
 

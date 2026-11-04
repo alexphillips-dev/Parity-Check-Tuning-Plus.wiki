@@ -1,6 +1,6 @@
 # Configuration and state
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Locations
 
@@ -28,6 +28,8 @@ These use the `parity.check.tuning.plus.` prefix in the state directory.
 | `increment` | Increment-window state. |
 | `mover`, `backup` | Background observation/pause-ownership JSON. |
 | `background.lock` | Serializes background-state handling. |
+| `completion.lock` | Serializes history/notification analysis and matching native finish requests. |
+| `completion.json` | Delivered-summary receipt: kernel start/end/status, category, reported errors, and creation time. New identities do not reuse it. |
 | `partial` | Validated running partial range. |
 | `hot`, `critical` | Temperature state. |
 | `starting`, `stopping`, `tidy` | Lifecycle observations. |

@@ -1,6 +1,13 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
+
+## 2026.11.03.06
+
+- Keep the final progress/kernel result and finish time when replacing stale canceled history; merge errors before the summary.
+- Serialize analysis and matching native finish delivery; guard duplicates with operation identity and a delivered-summary receipt.
+- Preserve cancellations, errors, new/unowned runs, unrelated notifications, and delivery fallback.
+- Back up and restore the notification hook; expand the synthetic suite to 62 tests.
 
 ## 2026.11.03.05
 

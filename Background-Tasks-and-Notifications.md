@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Detection
 
@@ -34,6 +34,18 @@ Fresh informational background notifications default to **No**. Pause preference
 Enabled task start/finish messages are paired through recorded state, avoiding repeated announcements on each poll. Unraid system notifications must also allow delivery.
 
 Increment, heat, and informational background notifications are separate controls. Turning off delivery is not a way to disable the underlying pause policy.
+
+## Completion coordination
+
+Final progress status is reconciled with the kernel only for the same completed increment. An older history cancellation cannot replace that result. The latest matching native history entry is updated; missing/unmatched history receives a new record, preserving unrelated rows. Errors are merged before the message and severity are selected.
+
+A successful operation keeps its final status in history even if an earlier increment left a canceled entry. Plus saves history and merges errors before sending its summary. Genuine cancellations and errors remain alerts.
+
+A narrow wrapper around Unraid's native `notify` entry point suppresses matching parity-finish duplicates for a tracked run or a delivered Plus summary. New/unowned runs, changed errors, unknown state, unrelated alerts, and management commands pass through. The native monitor retains ownership of its own state. The installer preserves the original notifier and restores it on removal.
+
+Only native parity/read-check/sync/rebuild/clear **finished** protocol messages enter coordination. Other arguments, output, and exit status pass to the saved native notifier. A shared completion lock serializes Plus analyzers and matching native finish requests. Progress can prove ownership of the current kernel increment. After Plus delivery succeeds, an atomic `completion.json` receipt records kernel start/end/status, category, reported errors, and creation time. A delayed snapshot is suppressed only when its identity still matches and its errors do not exceed the delivered summary.
+
+A new run, changed kernel status, higher error count, invalid receipt, unknown state, or lock failure passes through. There is no arbitrary timeout that lets a delayed monitor revive the same duplicate. Failure to save history or deliver the Plus notification does not create a delivered-summary receipt. Existing notifications are historical; this affects subsequent processing. Live Unraid acceptance remains separate.
 
 ## Diagnose a mismatch
 

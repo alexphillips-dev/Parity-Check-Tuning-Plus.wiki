@@ -1,6 +1,6 @@
 # Getting started
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Find the controls
 

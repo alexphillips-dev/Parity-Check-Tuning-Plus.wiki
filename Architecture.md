@@ -1,6 +1,6 @@
 # Architecture
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Runtime responsibilities
 
@@ -8,6 +8,8 @@
 | --- | --- |
 | `parity.check.tuning.plus.php` | CLI/event/cron entry point, operation orchestration, progress/history, native actions. |
 | `parity.check.tuning.plus.helpers.php` | Configuration, observed Unraid state, descriptions, logging, utilities. |
+| `parity.check.tuning.plus.completion.php` | Completion lock, native protocol and operation/receipt ownership. |
+| `parity.check.tuning.plus.notify.php` | Narrow native notification guard with pass-through. |
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
 | `parity.check.tuning.plus.assistant.php` | Partial-range validation and stored monitor bounds. |
 | `parity.check.tuning.plus.i18n.php` | Offline locale lookup, encoding, help, and version validation. |

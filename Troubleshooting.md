@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Development channel: **dev** · Version: **2026.11.03.05**
+> Development channel: **dev** · Version: **2026.11.03.06**
 
 ## Version shows unknown
 
@@ -23,6 +23,8 @@ Check whether its pause was manual, background-owned, temperature-related, outsi
 ## Unexpected notifications
 
 Check Unraid delivery settings and the separate increment, heat, and background controls. Fresh informational background messages default off, but an existing saved preference can remain on. A paused operation still exists and participates in background observations.
+
+For completion followed by a native canceled notification, update to `2026.11.03.06` or later. If it recurs, preserve history/progress-save, the completion receipt, kernel operation identity, both notification sources/timestamps, and Unraid version. See [completion coordination](Background-Tasks-and-Notifications).
 
 ## Mover detection mismatch
 

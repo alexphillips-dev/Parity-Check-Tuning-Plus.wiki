@@ -1,6 +1,6 @@
 # Parity Check Tuning Plus
 
-> Development channel: **dev** · Version: **2026.11.03.05** · Maintainer: **alexphillips-dev**
+> Development channel: **dev** · Version: **2026.11.03.06** · Maintainer: **alexphillips-dev**
 
 Parity Check Tuning Plus manages the execution of long-running Unraid array operations. It can apply scheduled increments, coordinate pauses around mover/backup activity, monitor temperature conditions, and extend operation history. The assistant can investigate a selected range after parity-error sectors have been identified.
 
