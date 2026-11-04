@@ -1,6 +1,6 @@
 # Packaging and publishing
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 ## Development policy
 
@@ -16,7 +16,7 @@ Use `-u` when establishing upstream tracking. `--no-verify` is the maintainer's 
 
 1. Verify repository root, branch, remote, and current remote state.
 2. Review affected source, callers, and state.
-3. Run appropriate synthetic/catalog/browser checks.
+3. Run appropriate synthetic/catalog/browser checks and `python -B scripts/check_runtime_references.py` when runtime functions change.
 4. Rebuild if installed files or the packaged README changed.
 5. Verify source parity, dev URLs, checksums, modes/ownership, syntax, and whitespace.
 6. Stage only explicit reviewed paths. Run `python -B scripts/check_publish_files.py` against the exact Git index, then review the staged diff for credentials, host data, editor sessions, and fixture output.

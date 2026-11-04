@@ -1,6 +1,6 @@
 # Complete settings reference
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 The table is derived from checked `default.cfg`. Raw values do not imply that every field is visible or fully host-qualified. Prefer the UI for normal configuration.
 
@@ -26,8 +26,6 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 | `parityTuningPlusMover` | `1` | Pause around recognized mover activity. |
 | `parityTuningPlusBackup` | `1` | Pause around supported backup/restore activity. |
 | `parityTuningPlusBackground` | `0` | Informational task notification preference, independent of pause behavior. |
-| `parityTuningPlusDocker` | `0` | Unfinished experimental surface; do not rely on it. |
-| `parityTuningPlusContainers` | `(empty)` | Experimental container selection. |
 | `parityTuningPlusHeat` | `0` | Temperature pause/resume policy. |
 | `parityTuningPlusHeatHigh` | `3` | Pause offset below warning limit, Celsius. |
 | `parityTuningPlusHeatLow` | `8` | Resume offset below warning limit; should exceed pause offset. |
@@ -56,6 +54,6 @@ The table is derived from checked `default.cfg`. Raw values do not imply that ev
 - Raw log target defaults to 1. The UI forces target 0 in Basic/Debug; inspect effective values when diagnosing flash writes.
 - Monitor fields control periodic cron observations, not instantaneous subscriptions.
 - Percentage and sector fields are separate; backend validation derives the selected method's authoritative running range.
-- Docker/container fields are unfinished and disabled by default.
+- Retired Docker/container keys can remain in saved configurations after a normal update, but current runtime code ignores them. Defaults intentionally replaces the saved file with the current defaults.
 
 Read [scheduling](Scheduling), [background tasks](Background-Tasks-and-Notifications), [temperature management](Temperature-Management), and [assistant](Parity-Assistant) before changing policies.

@@ -1,6 +1,6 @@
 # Installation and migration
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 ## Development install URL
 
@@ -37,6 +37,8 @@ Recreate settings through the UI. Do not copy old restart, progress, temperature
 ## Updating Plus
 
 An existing configuration is preserved. Only stale Plus `.dot` caches are invalidated. Native backups are not overwritten merely because Plus is updated.
+
+The runtime cleanup also removes obsolete installed integration files: the inert button-refresh page and nine no-op event dispatchers. Six operational lifecycle hooks remain. Previously saved Docker/container preference values can remain in the preserved configuration, but no current controls or runtime actions consume them. Defaults intentionally replaces saved configuration with current defaults. See [installation hooks and removal](Installation-Hooks-and-Removal).
 
 Use Unraid's normal plugin update mechanism for the installed channel, then verify version and settings. Installer success alone does not prove runtime state or persistence.
 

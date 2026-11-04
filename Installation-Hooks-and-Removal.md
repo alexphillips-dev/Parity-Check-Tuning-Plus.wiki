@@ -1,6 +1,6 @@
 # Installation hooks and removal
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 ## Native integrations
 
@@ -14,6 +14,14 @@ Ownership is recorded through symlinks and separate backups, not inferred from a
 | `/usr/local/emhttp/webGui/scripts/notify` | `parity.check.tuning.plus.notify.php`, forwarding to the saved native notifier |
 
 The backup suffix `.parity.check.tuning.plus.orig` is appended to the native path. The original is saved once and preserved through Plus updates.
+
+## Lifecycle hooks and upgrade cleanup
+
+The package retains six operational lifecycle dispatchers: `starting`, `array_started`, `started`, `stopping_array`, `stopping`, and `stopped`.
+
+The `2026.11.04.01` installer removes the previously shipped inert refresh page and these nine event files during an update: `driver_loaded`, `disks_mounted`, `svcs_restarted`, `docker_started`, `libvirt_started`, `stopping_svcs`, `stopping_libvirt`, `stopping_docker`, and `unmounting_disks`. Their runtime handlers had no operational action. Explicit removal matters because dropping a file from a new archive alone does not establish that an existing installation no longer contains it.
+
+This cleanup leaves saved settings and native-hook backups under their existing owners. Retired Docker/container keys in saved configuration are ignored; the installer does not reset the configuration to remove them. Defaults is the explicit action that replaces saved configuration with current defaults.
 
 ## Conflicts
 

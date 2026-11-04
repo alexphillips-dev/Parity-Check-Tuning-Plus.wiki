@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 ## Declared platform
 
@@ -21,9 +21,13 @@ Tests do not execute real Unraid `upgradepkg`, reboot an array, exercise physica
 - Additional mover/backup variants and hook combinations.
 - Spun-down disk temperature assumptions.
 
-## Experimental surfaces
+## Assistant timing
 
-Docker-container pausing is disabled and unfinished. CLI `history` is a placeholder. The assistant remains a diagnostic/experimental workflow and stops through periodic monitoring rather than an exact endpoint interrupt.
+The assistant is a diagnostic workflow and stops through periodic monitoring rather than an exact endpoint interrupt. It does not replace a complete parity check after the underlying problem is addressed.
+
+## Retired surfaces
+
+The unfinished Docker/container controls, unimplemented CLI history command, inert button-refresh page, and nine event dispatchers without operational handlers were removed in `2026.11.04.01`. Existing retired preference values are preserved by a normal update but ignored. Native history dialogs and parser compatibility remain because they have active callers or host entry points. See [release notes](Release-Notes) and [architecture](Architecture).
 
 ## Localization
 

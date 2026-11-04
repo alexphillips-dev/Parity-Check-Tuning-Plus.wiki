@@ -1,6 +1,6 @@
 # CLI reference
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 
@@ -25,11 +25,12 @@ parity.check.plus status
 | `updatecron` | Regenerate plugin cron entries. |
 | `defaults` | Replace settings, reload defaults, and regenerate schedules. |
 | `partial` | Start from saved assistant inputs after backend validation. |
-| `history` | Current placeholder; use GUI history instead. |
 
 ## Operational effects
 
 These entry points share lifecycle/history reconciliation. They are not a guarantee of side-effect-free inspection. Start, stop, cancel, and correcting commands have operational effects. Use explicit `correct`/`nocorrect` when reviewing the requested mode directly rather than inferring the inherited `check` selection.
+
+View history through the GUI History control. The former unimplemented `history` CLI placeholder was removed from the command handler and help.
 
 ## Testing-mode help
 

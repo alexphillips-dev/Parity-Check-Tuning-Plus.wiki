@@ -1,6 +1,6 @@
 # Architecture
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
 
 ## Runtime responsibilities
 
@@ -14,6 +14,7 @@
 | `parity.check.tuning.plus.background.php` | PID detection and coordinated background pause ownership. |
 | `parity.check.tuning.plus.assistant.php` | Partial-range validation and stored monitor bounds. |
 | `parity.check.tuning.plus.i18n.php` | Offline locale lookup, encoding, help, and version validation. |
+| `Legacy.php` | Conditional native parser/Markdown compatibility when native translation support is unavailable. |
 | `Parity.check.tuning.plus.page` | Settings. |
 | `Parity.check.tuning.plus.problems.page` | Assistant. |
 | `parity.check.tuning.plus.entries.php` | Escaped kernel-entry popup. |
@@ -48,4 +49,20 @@ The builder reads installed source, catalogs, and notices; applies deterministic
 
 ## Native command sequencing
 
-The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations per wait. The inherited button-refresh scaffold emits no script or form; native Unraid owns button updates.
+The Bash wrapper preserves argument quoting and returns native write failures. A preparation callback reconciles old inactive progress before a new check; a separate callback observes state after the native write. Pause/resume/full/partial/cancel/restart paths verify command status and observed native state. Restart polling is bounded to six five-second observations per wait. Native Unraid owns button updates; the inert refresh integration has been removed.
+
+## Lifecycle entry points
+
+Six dispatchers remain: `starting`, `array_started`, `started`, `stopping_array`, `stopping`, and `stopped`. They handle unclean-start observations, restart attempts, saved operation state, stop markers, and completion reconciliation. The installer removes nine old dispatchers whose handlers only returned without an operational action; those events no longer start a PHP process for diagnostic observation alone. See [installation hooks](Installation-Hooks-and-Removal) for the exact retired list.
+
+## Kernel state and units
+
+The runtime observes `/var/local/emhttp/var.ini`. `mdResyncPos` and `mdResyncSize` use 1 KiB units; multiplying by two produces the 512-byte sector units used for partial/restart command offsets. Requested start offsets align down to a multiple of eight sectors. A started array with a positive position is active; an active operation with `mdResync` zero is paused. Positive `mdResync` indicates that the operation is running; it must not be interpreted as a Boolean-only protocol field.
+
+`mdResyncAction` carries native machine tokens such as `check`, `check P`, `recon ...`, and `clear`. A bare `check` is presented as a read check; check subtypes with parity tokens use the correction flag. `mdResyncCorr` controls correcting/non-correcting presentation for parity checks. Names and numeric state remain machine data, independent of translated descriptions. See [configuration and state](Configuration-and-State) for progress fields and timing.
+
+## Retained compatibility and reference checks
+
+The runtime still conditionally loads `Legacy.php`, uses native history-dialog fallback functions, and coordinates native notifications through the existing state/receipt owners. These paths are retained intentionally. Older valid progress annotations remain readable, including temperature and restart annotations, rather than being removed because new writers no longer produce every historical token.
+
+Run `python -B scripts/check_runtime_references.py` when changing runtime functions. It builds PHP token references and follows entry-point/callback roots, explicitly includes native parser APIs, and checks named JavaScript references in page source. Browser and synthetic runtime tests establish behavior separately. Dynamic host interaction and arbitrary branch reachability still require review; the structural check is not an absolute proof about all possible execution paths.

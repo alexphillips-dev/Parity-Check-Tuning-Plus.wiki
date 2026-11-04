@@ -1,6 +1,21 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.07**
+> Development channel: **dev** · Version: **2026.11.04.01**
+
+## 2026.11.04.01
+
+- Remove the unfinished Docker/container settings, empty selection callback, unused container-list helper, and experimental UI initialization. Normal updates preserve saved retired values; the runtime ignores them. Defaults intentionally resets to the current defaults.
+- Remove the inert refresh page and nine no-op event dispatchers from the package. Upgrade cleanup removes those files from existing installations. Retain six operational lifecycle dispatchers.
+- Remove uncalled suffix, inverse-temperature, and severity helpers; the unimplemented CLI history handler/help entry; never-produced starting/spinup marker constants; discarded assignments; and obsolete commented-out implementations.
+- Remove duplicate page state reads/initialization, redundant Assistant forwarding code, repeated native configuration imports, an already-aligned restart adjustment, and one-iteration ownership lookup scaffolding.
+- Preserve native parser/Markdown compatibility, current/legacy native history dialogs, live notification coordination, original notices, and valid older progress annotations.
+- Keep marker-lost partial progress diagnostic-only so it cannot generate a full-check history row, completion summary, or completion shutdown.
+- Replace the historical design-notes document with source-grounded kernel units and progress fields in the architecture/state guides.
+- Add structural runtime-reference validation, installation cleanup regressions, and browser assertions for retired controls and retained compatibility paths.
+
+Local qualification passed: 122 Python tests, 225 browser page cases, 945 native-grid layouts, 42 catalogs with 336 active messages each, and source parity for 114 packaged files. Windows/Linux package bytes match; the cleanup report records the SHA256 and acceptance limits.
+
+See the [cleanup report](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/CLEANUP-2026.11.04.md), [architecture](Architecture), [configuration/state protocol](Configuration-and-State), and [installation cleanup](Installation-Hooks-and-Removal).
 
 ## 2026.11.03.07
 
