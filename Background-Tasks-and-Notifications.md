@@ -1,6 +1,6 @@
 # Background tasks and notifications
 
-> Development channel: **dev** · Version: **2026.11.03.02**
+> Development channel: **dev** · Version: **2026.11.03.03**
 
 ## Detection
 

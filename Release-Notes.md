@@ -1,6 +1,11 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.03.02**
+> Development channel: **dev** · Version: **2026.11.03.03**
+
+## 2026.11.03.03
+
+- Condense the installed Plugins-page description to a feature summary, settings location, and documentation link.
+- Remove the large Markdown heading and broken relative image from that description.
 
 ## 2026.11.03.02
 

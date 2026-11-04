@@ -1,6 +1,6 @@
 # Parity history
 
-> Development channel: **dev** · Version: **2026.11.03.02**
+> Development channel: **dev** · Version: **2026.11.03.03**
 
 Plus works with `/boot/config/parity-checks.log` and can add incremented-operation information. The renderer exposes operation, date, size, runtime, speed, status, and errors, with elapsed-time/increment columns when extended layouts are handled.
 

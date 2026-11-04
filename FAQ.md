@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-> Development channel: **dev** · Version: **2026.11.03.02**
+> Development channel: **dev** · Version: **2026.11.03.03**
 
 ## Does Plus start the monthly check?
 
