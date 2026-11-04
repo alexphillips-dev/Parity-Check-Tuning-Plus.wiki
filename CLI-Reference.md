@@ -1,6 +1,6 @@
 # CLI reference
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
 The installer creates `/usr/local/bin/parity.check.plus` as a symlink to the Plus PHP entry point. That command name participates in CLI-mode detection; invoking the PHP file directly is not identical.
 

@@ -1,6 +1,6 @@
 # Compatibility and limitations
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
 ## Declared platform
 
@@ -10,7 +10,7 @@ The manifest declares Unraid `6.9.2` or later and supports current/legacy histor
 
 Local source, synthetic filesystem/runtime, browser, catalog, package-integrity, and Windows/Linux reproducibility checks are available. Official parser fixtures include source blob identifiers.
 
-Tests do not execute real Unraid `upgradepkg`, reboot an array, exercise physical disk temperatures, or run mover against storage. Those remain host acceptance work.
+Automated tests do not execute real Unraid `upgradepkg`, reboot an array, exercise physical disk temperatures, or run mover against storage. On November 4, 2026, the owner reported completing the discussed live Unraid acceptance checks for the prior runtime. No host/version/log details were supplied, and the development agent did not execute those host checks. This channel-preparation update leaves installed runtime source unchanged; owner-reported acceptance does not establish every host/version/integration combination.
 
 ## Inherited areas needing focused qualification
 
@@ -35,7 +35,7 @@ All 42 catalogs are bundled and checked, with three aliases. Machine-authored wo
 
 ## Channels
 
-Completed development updates publish on `dev`. They do not automatically promote `main`, create a stable release, or add a Community Applications listing.
+Completed development updates publish on `dev`. A separate `main` channel is prepared and becomes available after an authorized promotion. Both update and archive URLs remain on the selected channel. Preparation does not merge main, create a public release, or add a Community Applications listing. See [installation and channel switching](Installation-and-Migration).
 
 ## Original-plugin comparison
 

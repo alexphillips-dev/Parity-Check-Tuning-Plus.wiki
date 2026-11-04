@@ -1,6 +1,6 @@
 # Architecture
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
 ## Runtime responsibilities
 
@@ -66,3 +66,7 @@ The runtime observes `/var/local/emhttp/var.ini`. `mdResyncPos` and `mdResyncSiz
 The runtime still conditionally loads `Legacy.php`, uses native history-dialog fallback functions, and coordinates native notifications through the existing state/receipt owners. These paths are retained intentionally. Older valid progress annotations remain readable, including temperature and restart annotations, rather than being removed because new writers no longer produce every historical token.
 
 Run `python -B scripts/check_runtime_references.py` when changing runtime functions. It builds PHP token references and follows entry-point/callback roots, explicitly includes native parser APIs, and checks named JavaScript references in page source. Browser and synthetic runtime tests establish behavior separately. Dynamic host interaction and arbitrary branch reachability still require review; the structural check is not an absolute proof about all possible execution paths.
+
+## Stable-channel preparation
+
+The [channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md) describes the shared branch entity, strict update/archive URL checks, non-writing preview, isolated main candidate, and explicit native channel switching. Runtime/configuration/hook identity does not vary by channel.

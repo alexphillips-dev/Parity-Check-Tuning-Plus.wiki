@@ -1,14 +1,22 @@
 # Installation and migration
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
-## Development install URL
+## Channel install URLs
+
+Stable (`main`, available after the first separately authorized promotion):
+
+```text
+https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/main/parity.check.tuning.plus.plg
+```
+
+Development (`dev`, the currently published candidate):
 
 ```text
 https://raw.githubusercontent.com/alexphillips-dev/Parity-Check-Tuning-Plus/dev/parity.check.tuning.plus.plg
 ```
 
-Use **Plugins > Install Plugin** in Unraid and paste the URL. The manifest declares a minimum Unraid version of `6.9.2` and downloads its matching archive from the same repository's `dev` branch.
+Use **Plugins > Install Plugin** in Unraid and paste the chosen published URL. The manifest declares a minimum Unraid version of `6.9.2`. Its explicit branch entity keeps both future update checks and the matching archive download on that channel. Preparing main locally does not publish it.
 
 ## Before installation
 
@@ -41,6 +49,10 @@ An existing configuration is preserved. Only stale Plus `.dot` caches are invali
 The runtime cleanup also removes obsolete installed integration files: the inert button-refresh page and nine no-op event dispatchers. Six operational lifecycle hooks remain. Previously saved Docker/container preference values can remain in the preserved configuration, but no current controls or runtime actions consume them. Defaults intentionally replaces saved configuration with current defaults. See [installation hooks and removal](Installation-Hooks-and-Removal).
 
 Use Unraid's normal plugin update mechanism for the installed channel, then verify version and settings. Installer success alone does not prove runtime state or persistence.
+
+## Switching Plus channels
+
+Finish active array work, save relevant settings, check the target channel/version, and explicitly install its manifest. Do not uninstall just to switch: removal deletes configuration/state. Equal/older versions may require the native Force Install option; review any downgrade and the controls supported by the installed Unraid version. The plugin identity, preferences, CLI, and native hook backups remain shared. Verify the installed version/update URL and preferences afterward. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md).
 
 ## Removal
 

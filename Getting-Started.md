@@ -1,6 +1,6 @@
 # Getting started
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
 ## Find the controls
 
@@ -27,4 +27,4 @@ Normally Unraid starts the array operation and Plus controls when it runs. Confi
 
 A check split into increments takes longer in calendar time than runtime. A paused operation remains an active operation for background coordination. Monitoring is periodic; task transitions and partial-check endpoints are not instantaneous.
 
-The plugin exposes inherited functionality that has not all been exercised on a physical host. Local validation does not establish every reboot/restart path, custom cron boundary, or third-party integration. See [compatibility and limitations](Compatibility-and-Limitations).
+The owner reports completing the discussed live Unraid acceptance checks for the previously tested runtime. That report and local validation do not establish every reboot/restart path, custom cron boundary, historical Unraid build, or third-party integration. See [compatibility and limitations](Compatibility-and-Limitations).

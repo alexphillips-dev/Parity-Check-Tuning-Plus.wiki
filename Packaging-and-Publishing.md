@@ -1,6 +1,6 @@
 # Packaging and publishing
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
 
 ## Development policy
 
@@ -43,7 +43,9 @@ Check the rendered issue chooser, all five forms, and live label metadata after 
 
 ## Artifacts
 
-The root manifest declares the version. The builder creates matching `.txz`, `.md5`, `.sha256`, and `.plg` snapshots in `archives/`, and updates root hashes.
+The root manifest declares the version and branch (`dev` or `main`). The builder creates matching `.txz`, `.md5`, `.sha256`, and `.plg` snapshots in `archives/`, and updates root hashes. Both update/download URLs must select the declared branch. Malformed/mixed/foreign metadata fails before artifact writes.
+
+Use `python -B scripts/build_package.py --branch dev --dry-run` to preview and `--branch dev` to build development metadata. Prepare main only in an isolated candidate using `--root <candidate> --branch main`; validate with `check_branding.py --root <candidate> --branch main` and `check_docs.py --root <candidate> --branch main`. Main preparation is local and does not authorize merge/push/release. Preserve branch-specific manifests and historical artifacts when integrating branches. See the [complete channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md).
 
 Metadata is deterministic: root ownership, LF source, fixed timestamps, controlled executable modes. Root entries, unrelated paths, unsafe types, and unsafe permissions are rejected. Failed validation preserves the previous archive.
 

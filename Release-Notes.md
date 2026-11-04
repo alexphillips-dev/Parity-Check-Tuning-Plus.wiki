@@ -1,6 +1,18 @@
 # Release notes
 
-> Development channel: **dev** · Version: **2026.11.04.02**
+> Development channel: **dev** · Version: **2026.11.04.03**
+
+## 2026.11.04.03
+
+- Prepare distinct stable/main and development/dev self-update and package-download channels without changing plugin identity, saved preferences, native hooks, or installed runtime code.
+- Reject unknown, mixed, or foreign channel URLs before writing package artifacts.
+- Add build previews and isolated candidate roots, plus channel-aware package/documentation validation.
+- Verify dev/main package identity, historical artifact preservation, failure-before-write behavior, and settings/native-backup preservation during explicit channel changes.
+- Document both installation URLs, stable availability after promotion, explicit switching and native reinstall/downgrade controls, and owner-reported live acceptance.
+
+This update is published on dev. Main promotion and public release remain separate authorized actions. See the [channel guide](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/dev/docs/STABLE-CHANNEL.md).
+
+Local qualification passed: 134 Python tests, dev and isolated-main package/documentation validation, 17 focused installer cases, all language catalogs, and matching Windows/Linux archive bytes. Installed runtime source/package bytes are unchanged; the owner reports completing the prior runtime's discussed host acceptance checks.
 
 ## 2026.11.04.02
 
