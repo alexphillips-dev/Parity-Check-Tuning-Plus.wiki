@@ -1,6 +1,10 @@
 # Release notes
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.15.01**
+> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.01**
+
+## 2026.12.21.01 development
+
+Fix Parity Operation History showing only `0` on Unraid 7.4.1. The update preserves the native history log, original command backup and Plus settings. Review the [downgrade limit](Installation-and-Migration#switching-plus-channels) before switching to dev.
 
 ## 2026.12.15.02 stable
 
