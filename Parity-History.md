@@ -1,8 +1,8 @@
 # Parity history
 
-> Stable release: **2026.12.15.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
+> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.21.03**
 
-Open History on Main or under **Settings > Scheduler**. Development version `2026.12.21.03` merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
+Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
 On desktop, the modern History dialog defaults to 90% of the browser width, up to 1440 pixels. Unraid uses your saved width if you have resized a dialog. Drag the right edge to adjust it on versions with a resize handle. Unraid shares that preference with other resizable dialogs.
 
@@ -46,7 +46,7 @@ The renderer is integrated through a native hook with a Plus-owned backup. See [
 
 ## History displays only 0
 
-On Unraid 7.4.1, the previous Plus link can prevent the history command from running. Development release `2026.12.21.01` corrects the installation. Review [channel switching and downgrade limits](Installation-and-Migration) before testing. Open History again from Main and Scheduler. Existing entries or the empty-history message should appear. Keep `/boot/config/parity-checks.log` intact. No new check is needed.
+On Unraid 7.4.1, the previous Plus link can prevent the history command from running. Update to stable `2026.12.21.04` or later and hard-refresh the webGUI. Open History again from Main and Scheduler. Existing entries or the empty-history message should appear. Keep `/boot/config/parity-checks.log` intact. No new check is needed.
 
 ## Diagnose unexpected rows
 
