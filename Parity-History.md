@@ -1,14 +1,14 @@
 # Parity history
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
-On desktop, the modern History dialog in development `2026.12.22.01` defaults to 90% of the browser width, up to 1440 pixels. Unraid uses your saved width if you have resized a dialog. Drag the right edge to adjust it on versions with a resize handle. Unraid shares that preference with other resizable dialogs.
+On desktop, the modern History dialog defaults to 90% of the browser width, up to 1440 pixels. Unraid uses your saved width if you have resized a dialog. Drag the right edge to adjust it on versions with a resize handle. Unraid shares that preference with other resizable dialogs.
 
 ## Find an operation
 
-The latest entries appear first. Select a column heading to sort, then select it again to reverse the order. Narrow dialogs switch to cards with sorting under **Filters**. Choose 10, 25, 50 or 100 rows per page. Development `2026.12.22.01` remembers the choice in local browser storage for this server. The default is 10. If storage is unavailable the choice lasts until you close History. Reopening clears search, filters, expanded details and the current page.
+The latest entries appear first. Select a column heading to sort, then select it again to reverse the order. Narrow dialogs switch to cards with sorting under **Filters**. Choose 10, 25, 50 or 100 rows per page. History remembers the choice in local browser storage for this server. The default is 10. If storage is unavailable the choice lasts until you close History. Reopening clears search, filters, expanded details and the current page.
 
 Search the visible row fields, choose an outcome and date range, or open **Filters** for operation, trigger, correction mode and increment count. Custom dates include both endpoints in the server's calendar. **Reset filters** returns to all records, newest first. The summary covers all matching records across pages.
 
@@ -18,7 +18,7 @@ Search the visible row fields, choose an outcome and date range, or open **Filte
 
 ## Early records and missing details
 
-Development `2026.12.22.01` reads dated four-field Unraid records alongside later layouts. Look for the **Legacy** badge or search for the badge text. These entries support search, sorting, filtering and local downloads. Status zero means **Completed**. The log supplies no error count or action, so the viewer leaves errors blank in exports and excludes these rows from full-check trends and the last passed check.
+History reads dated four-field Unraid records alongside later layouts. Look for the **Legacy** badge or search for the badge text. These entries support search, sorting, filtering and local downloads. Status zero means **Completed**. The log supplies no error count or action, so the viewer uses an empty CSV field or JSON null for errors and excludes these rows from full-check trends and the last passed check.
 
 **Not recorded** means the saved record lacks a recognized trigger or correction mode. A monthly schedule cannot establish how an older operation started. Plus records **Scheduled** when it observes a native check start from the cron daemon, including a direct launch or a launch through a shell. Existing records keep their saved information.
 
@@ -64,7 +64,7 @@ The `analyze` CLI command saves eligible completion annotations and can apply co
 
 ## Input and accounting safeguards
 
-Stable `2026.12.21.04` reads five- through ten-field rows. Development also reads four-field rows with a valid year and timestamp. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.
+Stable `2026.12.22.02` supports four- through ten-field rows. Four-field rows require a valid year and timestamp. Malformed duration/size/date rows are skipped, and displayed text is escaped. Duplicate pause/stop/restart observations count each kernel segment only once; duplicate resume observations do not add increments. The initial correction policy is retained if terminal metadata clears its flag. Corrupt progress is preserved for diagnosis and cannot take ownership of native finish notifications.
 
 Valid older progress annotations remain compatible. Partial-check diagnostic records are kept separate from full-check history even if a running marker has been lost: analysis saves those records for diagnosis without claiming a full-array completion or invoking completion shutdown.
 

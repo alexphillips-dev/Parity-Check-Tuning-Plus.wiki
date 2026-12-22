@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.21.04** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+
+## 2026.12.22.02 stable
+
+[Parity History](Parity-History) includes dated four-field entries, explains skipped rows and distinguishes missing details from recorded values. The browser remembers your page size. Pagination scrolls the results area and desktop dialogs can use more of a wide screen. Plus detects scheduled checks launched directly by the cron daemon or through a shell.
+
+Read the [full release notes](https://github.com/alexphillips-dev/Parity-Check-Tuning-Plus/blob/main/docs/releases/2026.12.22.02.md) for upgrade and testing guidance.
 
 ## 2026.12.22.01 development
 
