@@ -1,6 +1,12 @@
 # Release notes
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
+
+## 2026.12.23.01 development
+
+[CLI checks](CLI-Reference#confirmed-native-transitions) and scheduled starts now allow up to 30 seconds for native progress to appear. A CLI warning distinguishes unconfirmed startup from a failed command. Check status before retrying.
+
+[Parity History](Parity-History#compare-parity-checks) links the size and Unraid version filters to results, summaries, trends and matching downloads. New operations record observed versions. Older entries retain their original details.
 
 ## 2026.12.22.02 stable
 

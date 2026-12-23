@@ -1,6 +1,6 @@
 # Parity history
 
-> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.22.01**
+> Stable release: **2026.12.22.02** · Stable channel: **main** · Development channel: **dev** · Development release: **2026.12.23.01**
 
 Open History on Main or under **Settings > Scheduler**. Plus merges Unraid's `/boot/config/parity-checks.log` with private Plus annotations. The viewer never changes those records or starts array work. Close and reopen the dialog to load newer entries.
 
@@ -15,6 +15,8 @@ Search the visible row fields, choose an outcome and date range, or open **Filte
 - **Passed** means a parity or read check completed with zero recorded errors. **Completed** covers other successful operations. Both count as successful.
 - **Completed with errors** means status zero with a positive error count. Canceled and failed operations remain distinct even when errors were recorded.
 - A cancellation has native status `-4`. An aborted run with `-5` appears as failed. Unrecognized codes or incomplete results can appear as unknown. Expand a record to review its native status. Totals include all outcomes, including failed and unknown rows.
+
+In dev 2026.12.23.01, choose **Size** and **Unraid version** in the toolbar even when trends are closed. Both narrow the table, summaries, chart and matching CSV together. Changing a filter returns to the first page. **All sizes** includes records without a size. Choose **Unknown size** to isolate them. Four-field records have no recorded size.
 
 ## Early records and missing details
 
@@ -34,11 +36,17 @@ Select a row or focus the operation button and press Enter or Space. The details
 
 The average speed, last passed check and trends use completed, identifiable full parity checks in the filtered history with positive runtime. Full checks that completed with errors contribute to averages. Only passed checks count for the last pass. Read checks, partial operations, rebuilds, syncs, clears, cancellations and older entries without an action are excluded. Missing measurements are omitted from each average.
 
+In dev 2026.12.23.01, start with **All sizes** or select one array size for a like-for-like comparison. Connecting lines and the latest change require adjacent measurements with the same known size. Stable 2026.12.22.02 applies its size selector only to the chart.
+
+Each new operation tracked by dev shows the Unraid versions observed during active work. A check that continues across an upgrade can show more than one version and matches either version filter. **Not recorded** covers missing or invalid version information. Plus never assigns the current release to old rows.
+
+Measurements include the size and version. **Mark Unraid version changes** toggles dashed lines for recorded changes between consecutive measurements or within a check. These marks show where a change was observed. The exact upgrade time may differ. Compare similar workloads before drawing conclusions about a version change.
+
 Expand **Parity check trends** for average runtime and increments. The chart groups records by saved array size. Choose speed, runtime, elapsed time, errors or increments. Measurements run from oldest to newest at equal intervals. Select a point or use the measurements list for its exact value. The latest change compares the last two available measurements at that size. A percentage requires a nonzero previous value. Unknown sizes have individual points without a comparison. Speed changes alone do not diagnose disk health.
 
 ## Download records
 
-Export all rows or all filtered matches as CSV, including matches beyond the current page. Expand one operation to download its JSON. The browser generates files locally with fixed English field names and values, server-local date and time, size in KiB, durations in seconds and speed in bytes per second. Missing values are blank in CSV or null in JSON. Raw log strings, identifiers, paths and hostnames are excluded. Review operation times and sizes before sharing.
+Export all rows or all filtered matches as CSV, including matches beyond the current page. Expand one operation to download its JSON. The browser generates files locally with fixed English field names and values, server-local date and time, size in KiB, durations in seconds and speed in bytes per second. Missing values are blank in CSV or null in JSON. Raw log strings, identifiers, paths and hostnames are excluded. Dev adds an `unraidVersions` field with an ordered JSON array or a CSV list separated by ` -> `. Review operation times, sizes and software versions before sharing.
 
 ## Stable storage
 
